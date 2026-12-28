@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Nguyễn Đăng Khoa - Kiến trúc sư Cảnh quan</title>
+<link rel="stylesheet" href="assets/fonts/dm-sans.css">
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    color: #202421;
+    background: #eef1ef;
+    line-height: 1.55;
+    font-size: 9.8pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 68mm 1fr;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  @media print {
+    body { background: #ffffff; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      height: 296.5mm;
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: #1b3022;
+    color: #f3f5f4;
+    padding: 8.5mm 8mm 7.5mm 8.5mm;
+    display: flex;
+    flex-direction: column;
+    gap: 7.5px;
+  }
+  .avatar-wrap {
+    width: 142px;
+    height: 162px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #8fb399;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    transform: scale(1.42);
+    transform-origin: 50% 18%;
+    display: block;
+  }
+  .side-section h3 {
+    font-size: 8.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #9ec4aa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  .contact-item {
+    font-size: 8.8pt;
+    line-height: 1.42;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+  .contact-item:last-child {
+    margin-bottom: 0;
+  }
+  .contact-label {
+    color: #a7b8ad;
+    font-size: 7.8pt;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .edu-school {
+    font-weight: 700;
+    font-size: 9.2pt;
+    color: #ffffff;
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+  .edu-meta {
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #dce5df;
+    margin-bottom: 5px;
+  }
+  .edu-meta:last-child {
+    margin-bottom: 0;
+  }
+  .side-list {
+    list-style: none;
+  }
+  .side-list li {
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #e4ebe6;
+    margin-bottom: 5px;
+    padding-left: 10px;
+    position: relative;
+  }
+  .side-list li:last-child {
+    margin-bottom: 0;
+  }
+  .side-list li::before {
+    content: "•";
+    color: #8fb399;
+    position: absolute;
+    left: 0;
+  }
+  .software-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(158, 196, 170, 0.35);
+    color: #eef5f0;
+    font-size: 8pt;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+
+  /* Main Content */
+  .main {
+    padding: 11mm 12mm 9mm 12mm;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .header {
+    border-bottom: 2px solid #1b3022;
+    padding-bottom: 10px;
+  }
+  .role-badge {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #3d634c;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    font-size: 21.5pt;
+    font-weight: 700;
+    color: #16241b;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .sub-meta {
+    font-size: 8.8pt;
+    color: #5a615c;
+    margin-top: 4px;
+  }
+  .sub-portfolio {
+    font-size: 8.8pt;
+    color: #2f3632;
+    margin-top: 2px;
+  }
+  .sub-portfolio a {
+    color: #1b3022;
+    font-weight: 600;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-size: 10.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1b3022;
+    border-bottom: 1.5px solid #d5ded8;
+    padding-bottom: 4px;
+    margin-bottom: 9px;
+  }
+  .summary p {
+    font-size: 9.2pt;
+    line-height: 1.58;
+    color: #2f3632;
+    margin-bottom: 7px;
+  }
+  .summary p:last-child {
+    margin-bottom: 0;
+  }
+
+  .job {
+    margin-bottom: 15px;
+    break-inside: avoid;
+  }
+  .job:last-child {
+    margin-bottom: 0;
+  }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .job-company {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #16241b;
+    line-height: 1.35;
+  }
+  .job-company-sub {
+    display: block;
+    font-weight: 500;
+    font-size: 8.8pt;
+    color: #46524b;
+    margin-top: 1px;
+  }
+  .job-date {
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #3d634c;
+    white-space: nowrap;
+  }
+  .job-role {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #46524b;
+    margin: 2px 0 7px;
+  }
+  .job-bullets {
+    list-style: none;
+    padding-left: 0;
+  }
+  .job-bullets li {
+    font-size: 9pt;
+    line-height: 1.52;
+    color: #2d332f;
+    margin-bottom: 7px;
+    padding-left: 12px;
+    position: relative;
+  }
+  .job-bullets li:last-child {
+    margin-bottom: 0;
+  }
+  .job-bullets li::before {
+    content: "▪";
+    color: #3d634c;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .job-example {
+    display: block;
+    margin-top: 2px;
+    color: #37403b;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <img src="assets/profile-khoa.jpg" alt="Nguyễn Đăng Khoa" />
+    </div>
+
+    <div class="side-section">
+      <h3>Thông tin liên hệ</h3>
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a href="mailto:khoanguyenkts1102@gmail.com" style="color:inherit;text-decoration:none;">khoanguyenkts1102@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Điện thoại</span>
+        <a href="tel:+84334011130" style="color:inherit;text-decoration:none;">0334 011 130</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Địa chỉ</span>
+        Phường Nhiêu Lộc, TP. Hồ Chí Minh
+      </div>
+    </div>
+
+    <div class="side-section">
+      <h3>Học vấn</h3>
+      <div class="edu-school">ĐH Kiến&nbsp;trúc TP.&nbsp;Hồ&nbsp;Chí&nbsp;Minh</div>
+      <div class="edu-meta"><strong>Kiến&nbsp;trúc&nbsp;sư</strong> • Hệ chính&nbsp;quy<br><span style="white-space:nowrap;">(2020 – 2025)</span> • Kiến&nbsp;trúc Cảnh&nbsp;quan</div>
+      <div class="edu-meta"><strong>Đồ&nbsp;án tốt&nbsp;nghiệp (03/2025):</strong> <span style="white-space:nowrap;">Đạt <strong>8.3/10</strong></span><br><em>Quy&nbsp;hoạch KTCQ KDL sinh&nbsp;thái nghỉ&nbsp;dưỡng Cồn&nbsp;Quạ (Đồng&nbsp;Tháp).</em></div>
+      <div class="edu-meta">Học&nbsp;tập: Loại&nbsp;B (Khá)<br>Rèn&nbsp;luyện: Loại&nbsp;A</div>
+    </div>
+
+    <div class="side-section">
+      <h3>Phần mềm</h3>
+      <div class="software-grid">
+        <span class="tag">AutoCAD</span>
+        <span class="tag">SketchUp</span>
+        <span class="tag">D5 Render</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Lumion</span>
+        <span class="tag">Rhino</span>
+        <span class="tag">Revit</span>
+        <span class="tag">AI Agent</span>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <h3>Kỹ năng</h3>
+      <ul class="side-list">
+        <li>Quản&nbsp;lý hồ&nbsp;sơ Thiết&nbsp;kế ý&nbsp;tưởng</li>
+        <li>Khai&nbsp;triển chi&nbsp;tiết &amp; Phối&nbsp;hợp khai&nbsp;triển hồ&nbsp;sơ thiết&nbsp;kế thi&nbsp;công</li>
+        <li>Làm&nbsp;việc theo quy&nbsp;trình</li>
+        <li>Diễn&nbsp;họa 3D &amp; Post-production</li>
+        <li>Ứng&nbsp;dụng AI trong thiết&nbsp;kế</li>
+        <li>Làm&nbsp;việc nhóm • Thuyết&nbsp;trình</li>
+        <li>Quản&nbsp;lý thời&nbsp;gian</li>
+      </ul>
+    </div>
+
+    <div class="side-section">
+      <h3>Ngôn ngữ</h3>
+      <ul class="side-list">
+        <li><strong>Tiếng Anh: 525+ TOEIC</strong><br>Giao tiếp cơ bản, đọc hiểu tài liệu kỹ thuật &amp; hồ sơ chuyên ngành.</li>
+      </ul>
+    </div>
+
+    <div class="side-section">
+      <h3>Hoạt động khác</h3>
+      <ul class="side-list">
+        <li>Trưởng nhóm thiết kế — Startup nước hoa không cồn NAROMA</li>
+        <li>Hỗ trợ đồ án sinh viên chuyên ngành Kiến trúc – Cảnh quan</li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div class="role-badge">Kiến&nbsp;trúc&nbsp;sư Cảnh&nbsp;quan</div>
+      <h1>NGUYỄN ĐĂNG KHOA</h1>
+      <div class="sub-meta">Phường Nhiêu&nbsp;Lộc, TP.&nbsp;Hồ&nbsp;Chí&nbsp;Minh</div>
+      <div class="sub-portfolio"><strong>Portfolio:</strong> <a href="https://lowdinguyen-ai.github.io/Portfolio-khoa-nguyen/" target="_blank">https://lowdinguyen-ai.github.io/Portfolio-khoa-nguyen/</a></div>
+    </header>
+
+    <section class="section">
+      <div class="section-title">Giới thiệu bản thân</div>
+      <div class="summary">
+        <p>
+          Tôi là <strong>Nguyễn&nbsp;Đăng&nbsp;Khoa</strong>, Kiến&nbsp;trúc&nbsp;sư Cảnh&nbsp;quan tốt&nbsp;nghiệp trường Đại&nbsp;học Kiến&nbsp;trúc TP.&nbsp;Hồ&nbsp;Chí&nbsp;Minh. Bắt&nbsp;đầu thực&nbsp;tập và cộng&nbsp;tác dự&nbsp;án thực&nbsp;tế từ năm&nbsp;nhất đại&nbsp;học cùng gần 2&nbsp;năm kinh&nbsp;nghiệm làm&nbsp;việc chuyên&nbsp;sâu trong lĩnh&nbsp;vực thiết&nbsp;kế, tôi đã tham&nbsp;gia vào nhiều giai&nbsp;đoạn từ phát&nbsp;triển ý&nbsp;tưởng đến triển&nbsp;khai hồ&nbsp;sơ thi&nbsp;công, từng&nbsp;bước định&nbsp;hình thế&nbsp;mạnh trong tư&nbsp;duy sáng&nbsp;tạo và giải&nbsp;quyết bài&nbsp;toán không&nbsp;gian cảnh&nbsp;quan theo hướng bền&nbsp;vững, lấy người&nbsp;sử&nbsp;dụng làm trọng&nbsp;tâm.
+        </p>
+        <p>
+          Bên cạnh thiết&nbsp;kế, tôi đặc&nbsp;biệt yêu&nbsp;thích công&nbsp;việc dựng mô&nbsp;hình&nbsp;3D và diễn&nbsp;họa nhằm truyền&nbsp;tải ý&nbsp;tưởng một&nbsp;cách trực&nbsp;quan, hiệu&nbsp;quả; luôn đề&nbsp;cao tinh&nbsp;thần làm&nbsp;việc theo quy&nbsp;trình và phối&nbsp;hợp nhóm. Mục&nbsp;tiêu trong 5&nbsp;năm tới của tôi là trở&nbsp;thành <strong>Design&nbsp;Manager</strong>, đồng&nbsp;thời tiên&nbsp;phong phát&nbsp;triển và đưa&nbsp;<strong>AI</strong> vào tối&nbsp;ưu quy&nbsp;trình làm&nbsp;việc cho Kiến&nbsp;trúc&nbsp;sư.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Kinh nghiệm làm việc</div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">ONG &amp; ONG Co., LTD.</span>
+          <span class="job-date">10/2025 – 12/2026</span>
+        </div>
+        <div class="job-role">Kiến&nbsp;trúc&nbsp;sư Cảnh&nbsp;quan • Bộ&nbsp;phận Thiết&nbsp;kế Kiến&nbsp;trúc Cảnh&nbsp;quan</div>
+        <ul class="job-bullets">
+          <li>
+            <strong>Thiết&nbsp;kế ý&nbsp;tưởng &amp; Trình&nbsp;bày dự&nbsp;án:</strong> Trực&nbsp;tiếp phát&nbsp;triển ý&nbsp;tưởng thiết&nbsp;kế cảnh&nbsp;quan cho đa&nbsp;dạng loại&nbsp;hình: khu&nbsp;đô&nbsp;thị, chung&nbsp;cư cao&nbsp;tầng, nhà&nbsp;ở thương&nbsp;mại và khu tiện&nbsp;ích cộng&nbsp;đồng (Clubhouse).
+            <span class="job-example"><em>Dự&nbsp;án tiêu&nbsp;biểu:</em> <strong>Serena&nbsp;Riverside</strong> (dự&nbsp;án đã ra&nbsp;mắt) — vai&nbsp;trò <span style="white-space:nowrap;"><strong>Project&nbsp;Coordinator</strong></span>.</span>
+          </li>
+          <li>
+            <strong>Dựng mô&nbsp;hình&nbsp;3D &amp; Diễn&nbsp;họa công&nbsp;trình:</strong> Dựng mô&nbsp;hình&nbsp;3D, thiết&nbsp;lập ánh&nbsp;sáng/vật&nbsp;liệu, xuất&nbsp;ảnh và video diễn&nbsp;họa chất&nbsp;lượng cao; đồng&nbsp;thời ứng&nbsp;dụng&nbsp;AI hỗ&nbsp;trợ phát&nbsp;triển ý&nbsp;tưởng.
+            <span class="job-example"><em>Dự&nbsp;án tiêu&nbsp;biểu:</em> <strong>48&nbsp;Phan&nbsp;Chu&nbsp;Trinh</strong> (dự&nbsp;án độc&nbsp;lập — <em>SketchUp, D5&nbsp;Render, Photoshop</em>).</span>
+          </li>
+          <li>
+            <strong>Khai&nbsp;triển hồ&nbsp;sơ thiết&nbsp;kế:</strong> Phối&nbsp;hợp triển&nbsp;khai bản&nbsp;vẽ kỹ&nbsp;thuật&nbsp;2D và hoàn&nbsp;thiện hồ&nbsp;sơ thiết&nbsp;kế thi&nbsp;công.
+            <span class="job-example"><em>Dự&nbsp;án tiêu&nbsp;biểu:</em> <strong>Senturia&nbsp;Nam&nbsp;Sài&nbsp;Gòn</strong> (hồ&nbsp;sơ thiết&nbsp;kế thi&nbsp;công Clubhouse, Nhà&nbsp;ở xã&nbsp;hội, Trung&nbsp;tâm thương&nbsp;mại — <em>AutoCAD</em>).</span>
+          </li>
+          <li>
+            <strong>Phối&nbsp;hợp liên bộ&nbsp;môn:</strong> Làm&nbsp;việc chặt&nbsp;chẽ với quản&nbsp;lý thiết&nbsp;kế và trưởng&nbsp;nhóm triển&nbsp;khai kỹ&nbsp;thuật nhằm đảm&nbsp;bảo đồng&nbsp;bộ từ bản&nbsp;vẽ ý&nbsp;tưởng đến hồ&nbsp;sơ thi&nbsp;công và chuẩn&nbsp;hóa dữ&nbsp;liệu bàn&nbsp;giao.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-company">
+            CÁC CÔNG TY KIẾN TRÚC – XÂY DỰNG
+            <span class="job-company-sub">(Kiến&nbsp;trúc Hà&nbsp;Thành, TECO&nbsp;Architecture&nbsp;&amp;&nbsp;Interior, <span style="white-space:nowrap;">Đất&nbsp;Mộc Arch&nbsp;&amp;&nbsp;Build</span>)</span>
+          </span>
+          <span class="job-date">2020 – 2025</span>
+        </div>
+        <div class="job-role">Thực tập sinh &amp; Nhân viên Hỗ trợ Thiết kế Kiến trúc</div>
+        <ul class="job-bullets">
+          <li>
+            <strong>Hỗ trợ thiết kế &amp; Khai triển bản vẽ 2D:</strong> Tham gia thiết kế và triển khai hồ sơ bản vẽ kỹ thuật 2D cho các công trình dân dụng và nội thất.
+          </li>
+          <li>
+            <strong>Dựng mô hình 3D &amp; Diễn họa:</strong> Thực hiện mô hình kiến trúc, dựng mô hình 3D và diễn họa phối cảnh công trình phục vụ trình bày phương án.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
